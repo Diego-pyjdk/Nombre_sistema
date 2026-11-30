@@ -4,18 +4,29 @@
     @php
         $tipo = $campo['tipo'] ?? 'text';
         $fijo = $campo['fijo'] ?? false;
-        $valor = $errors->crud->any() && !($editar && $fijo)
-            ? old($nombre, $entidad?->getAttribute($nombre))
-            : $entidad?->getAttribute($nombre);
+        $valor = $entidad?->getAttribute($nombre) ?? ($campo['predeterminado'] ?? null);
+        if ($errors->crud->any() && !($editar && $fijo)) {
+            $valor = old($nombre, $valor);
+        }
         $valor = is_scalar($valor) ? (string) $valor : '';
         $id = 'crud-'.$nombre;
         $invalido = $errors->crud->has($nombre);
     @endphp
 
     <div class="{{ $campo['ancho'] ?? 'col-12 col-md-6' }}">
-        <label class="form-label" for="{{ $id }}">{{ $campo['etiqueta'] }}</label>
+        @unless ($tipo === 'checkbox')
+            <label class="form-label" for="{{ $id }}">{{ $campo['etiqueta'] }}</label>
+        @endunless
 
-        @if ($tipo === 'select')
+        @if ($tipo === 'checkbox')
+            <div class="form-check form-switch">
+                <input type="hidden" name="{{ $nombre }}" value="0">
+                <input id="{{ $id }}" name="{{ $nombre }}" type="checkbox" role="switch" value="1"
+                    @class(['form-check-input', 'is-invalid' => $invalido]) data-crud-campo @checked($valor === '1')
+                    @if ($invalido) aria-invalid="true" aria-describedby="{{ $id }}-error" @endif>
+                <label class="form-check-label" for="{{ $id }}">{{ $campo['etiquetaOpcion'] ?? $campo['etiqueta'] }}</label>
+            </div>
+        @elseif ($tipo === 'select')
             <select id="{{ $id }}" name="{{ $nombre }}" @class(['form-select', 'is-invalid' => $invalido])
                 data-crud-campo required @if ($invalido) aria-invalid="true" aria-describedby="{{ $id }}-error" @endif>
                 <option value="">Seleccione una opción</option>
@@ -38,7 +49,7 @@
         @endif
 
         @error($nombre, 'crud')
-            <div class="invalid-feedback" id="{{ $id }}-error">{{ $message }}</div>
+            <div @class(['invalid-feedback', 'd-block' => $tipo === 'checkbox']) id="{{ $id }}-error">{{ $message }}</div>
         @enderror
     </div>
 @endforeach

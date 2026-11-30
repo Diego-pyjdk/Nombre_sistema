@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -23,8 +24,19 @@ class Alumno extends Model
         'Correo_Electronico',
         'CIUDADES_id_Ciudades',
         'BECAS_id_Becas',
-        'NACIONALIDADES_id_Nacionalidades'
+        'NACIONALIDADES_id_Nacionalidades',
+        'activo',
     ];
+
+    protected function casts(): array
+    {
+        return ['activo' => 'boolean'];
+    }
+
+    protected function estado(): Attribute
+    {
+        return Attribute::get(fn () => $this->activo ? 'Activo' : 'Inactivo');
+    }
 
     public function ciudad(): BelongsTo
     {

@@ -35,7 +35,12 @@ if (editorCrud && window.bootstrap?.Modal) {
             guardar.classList.toggle('btn-warning', editar);
 
             campos.forEach((campo) => {
-                campo.value = valores[campo.name] ?? '';
+                const valor = valores[campo.name];
+                if (campo.type === 'checkbox' || campo.type === 'radio') {
+                    if (valor !== undefined) campo.checked = [true, 1, '1', 'true'].includes(valor);
+                } else {
+                    campo.value = valor ?? '';
+                }
                 if (campo.hasAttribute('data-crud-fijo')) campo.readOnly = editar;
             });
 

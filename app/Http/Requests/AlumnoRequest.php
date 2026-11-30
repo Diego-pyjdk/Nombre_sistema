@@ -27,6 +27,7 @@ class AlumnoRequest extends CrudRequest
             'CIUDADES_id_Ciudades' => ['bail', 'required', 'integer', 'exists:ciudades,id_Ciudades'],
             'BECAS_id_Becas' => ['bail', 'required', 'integer', 'exists:becas,id_Becas'],
             'NACIONALIDADES_id_Nacionalidades' => ['bail', 'required', 'integer', 'exists:nacionalidades,id_Nacionalidades'],
+            'activo' => ['sometimes', 'boolean'],
         ];
     }
 
@@ -49,6 +50,9 @@ class AlumnoRequest extends CrudRequest
 
     public function messages(): array
     {
-        return ['Fecha_Nacimiento.after_or_equal' => 'La fecha de nacimiento debe ser del año 1000 o posterior.'] + parent::messages();
+        return [
+            'Fecha_Nacimiento.after_or_equal' => 'La fecha de nacimiento debe ser del año 1000 o posterior.',
+            'activo.boolean' => 'Seleccione un estado válido.',
+        ] + parent::messages();
     }
 }
