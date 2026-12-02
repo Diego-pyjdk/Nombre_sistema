@@ -4,11 +4,14 @@
     @php
         $tipo = $campo['tipo'] ?? 'text';
         $fijo = $campo['fijo'] ?? false;
-        $valor = $entidad?->getAttribute($nombre) ?? ($campo['predeterminado'] ?? null);
-        if ($errors->crud->any() && !($editar && $fijo)) {
-            $valor = old($nombre, $valor);
+        $valor = '';
+        if ($tipo !== 'password') {
+            $valor = $entidad?->getAttribute($nombre) ?? ($campo['predeterminado'] ?? null);
+            if ($errors->crud->any() && !($editar && $fijo)) {
+                $valor = old($nombre, $valor);
+            }
+            $valor = is_scalar($valor) ? (string) $valor : '';
         }
-        $valor = is_scalar($valor) ? (string) $valor : '';
         $id = 'crud-'.$nombre;
         $invalido = $errors->crud->has($nombre);
     @endphp
@@ -34,6 +37,13 @@
                     <option value="{{ $codigo }}" @selected((string) $codigo === $valor)>{{ $etiqueta }}</option>
                 @endforeach
             </select>
+        @elseif ($tipo === 'password')
+            <input id="{{ $id }}" name="{{ $nombre }}" type="password" autocomplete="new-password"
+                @class(['form-control', 'is-invalid' => $invalido]) data-crud-campo data-crud-requerido-al-crear
+                @required(!$editar) minlength="{{ $campo['min'] }}" maxlength="{{ $campo['max'] }}"
+                aria-describedby="{{ $id }}-ayuda{{ $invalido ? ' '.$id.'-error' : '' }}"
+                @if ($invalido) aria-invalid="true" @endif>
+            <div class="form-text" id="{{ $id }}-ayuda">Al editar, deja este campo vacío para conservar la contraseña actual.</div>
         @elseif ($tipo === 'textarea')
             <textarea id="{{ $id }}" name="{{ $nombre }}" @class(['form-control', 'is-invalid' => $invalido])
                 data-crud-campo rows="2" maxlength="{{ $campo['max'] }}" required

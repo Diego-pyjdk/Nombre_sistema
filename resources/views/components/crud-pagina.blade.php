@@ -6,7 +6,8 @@
     $editar = $modo === 'editar';
     $detalle = $modo === 'mostrar';
     $tituloEditar = 'Editar '.$singular;
-    $columnas = $campos;
+    $camposPublicos = array_filter($campos, fn ($campo) => ($campo['tipo'] ?? null) !== 'password');
+    $columnas = $camposPublicos;
     unset($columnas[$campoCodigo]);
 @endphp
 
@@ -60,7 +61,7 @@
                                                 aria-label="Editar {{ $singular }} {{ $registro->getKey() }}" title="Editar"
                                                 data-crud-abrir data-crud-editar data-crud-titulo="{{ $tituloEditar }}"
                                                 data-crud-action="{{ route($recurso.'.update', $registro) }}"
-                                                data-crud-valores="{{ json_encode($registro->only(array_keys($campos)), JSON_THROW_ON_ERROR) }}">
+                                                data-crud-valores="{{ json_encode($registro->only(array_keys($camposPublicos)), JSON_THROW_ON_ERROR) }}">
                                                 <i class="bi bi-pencil-fill" aria-hidden="true"></i>
                                             </a>
                                             <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal"

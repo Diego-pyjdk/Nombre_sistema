@@ -99,9 +99,3 @@
     <!--end::Container-->
 </div>
 @endsection
-@push('scripts')
-<script>
-    document.getElementById('mnuSeguridad').classList.add('menu-open');
-    document.getElementById('itemUsuario').classList.add('active');
-</script>
-@endpush

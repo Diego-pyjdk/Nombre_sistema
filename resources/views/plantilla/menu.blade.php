@@ -19,7 +19,7 @@
         <nav class="mt-2">
             <!--begin::Sidebar Menu-->
             <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" data-accordion="false">
-                <li class="nav-item">
+                <li @class(['nav-item', 'menu-open' => request()->routeIs('ciudad.*', 'nacionalidad.*', 'becas.*', 'ivas.*', 'cursos.*', 'horarios.*', 'alumnos.*')])>
                     <a href="#" class="nav-link">
                         <i class="nav-icon bi bi-speedometer"></i>
                         <p>
@@ -28,19 +28,7 @@
                         </p>
                     </a>
                     <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a href="{{ route('ciudad.index') }}" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Ciudades</p>     
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="{{ route('nacionalidad.index') }}" class="nav-link">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Nacionalidades</p>
-                            </a>
-                        </li>
-                        @foreach (['becas' => 'Becas', 'ivas' => 'IVA', 'cursos' => 'Cursos', 'horarios' => 'Horarios', 'alumnos' => 'Alumnos'] as $recurso => $etiqueta)
+                        @foreach (['ciudad' => 'Ciudades', 'nacionalidad' => 'Nacionalidades', 'becas' => 'Becas', 'ivas' => 'IVA', 'cursos' => 'Cursos', 'horarios' => 'Horarios', 'alumnos' => 'Alumnos'] as $recurso => $etiqueta)
                             <li class="nav-item">
                                 <a href="{{ route($recurso.'.index') }}" @class(['nav-link', 'active' => request()->routeIs($recurso.'.*')])>
                                     <i class="nav-icon bi bi-circle"></i>
@@ -67,7 +55,7 @@
                         </p>
                     </a>
                 </li>
-                <li class="nav-item" id="mnuSeguridad">
+                <li @class(['nav-item', 'menu-open' => request()->routeIs('usuarios.*')])>
                     <a href="#" class="nav-link">
                         <i class="nav-icon bi bi-speedometer"></i>
                         <p>
@@ -77,20 +65,13 @@
                     </a>
                     <ul class="nav nav-treeview">
                         <li class="nav-item">
-                            <a href="#" class="nav-link" id="itemUsuario">
+                            <a href="{{ route('usuarios.index') }}" @class(['nav-link', 'active' => request()->routeIs('usuarios.*')])>
                                 <i class="nav-icon bi bi-circle"></i>
-                                <p>Submenú 1</p>
+                                <p>Usuarios</p>
                             </a>
-                            <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a href="#" class="nav-link" id="itemUsuario">
-                                <i class="nav-icon bi bi-circle"></i>
-                                <p>Submenú 2</p>
-                            </a>
-                        </li>
                         </li>
                     </ul>
-                </li>               
+                </li>
             </ul>
             <!--end::Sidebar Menu-->
         </nav>

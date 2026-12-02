@@ -42,6 +42,7 @@ if (editorCrud && window.bootstrap?.Modal) {
                     campo.value = valor ?? '';
                 }
                 if (campo.hasAttribute('data-crud-fijo')) campo.readOnly = editar;
+                if (campo.hasAttribute('data-crud-requerido-al-crear')) campo.required = !editar;
             });
 
             editorCrud.addEventListener('hidden.bs.modal', () => enlace.focus(), { once: true });

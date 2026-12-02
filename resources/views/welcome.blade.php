@@ -60,11 +60,11 @@
             <div class="col-lg-3 col-6">
                 <div class="small-box text-bg-warning">
                     <div class="inner">
-                        <h3>44</h3>
+                        <h3>{{ $usuarios }}</h3>
                         <p>Usuarios</p>
                     </div>
 
-                    <a href="#" class="small-box-footer">
+                    <a href="{{ route('usuarios.index') }}" class="small-box-footer">
                         Más información
                         <i class="bi bi-link-45deg"></i>
                     </a>

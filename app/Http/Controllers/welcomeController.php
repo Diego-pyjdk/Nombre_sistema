@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Ciudad;
 use App\Models\Nacionalidad;
+use App\Models\User;
 
 class welcomeController extends Controller
 {
@@ -15,7 +16,8 @@ class welcomeController extends Controller
     {
         $ciudades = Ciudad::count();
         $nacionalidades = Nacionalidad::count();
-        return view('welcome', compact('ciudades','nacionalidades'));
+        $usuarios = User::count();
+        return view('welcome', compact('ciudades', 'nacionalidades', 'usuarios'));
     }
 
     /**

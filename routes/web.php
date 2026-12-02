@@ -8,6 +8,7 @@ use App\Http\Controllers\Ivacontroller;
 use App\Http\Controllers\Cursocontroller;
 use App\Http\Controllers\Horariocontroller;
 use App\Http\Controllers\Alumnocontroller;
+use App\Http\Controllers\Usuariocontroller;
 use App\Http\Controllers\welcomeController;
 use App\Http\Middleware\SerializarCambiosCrud;
 
@@ -37,6 +38,8 @@ Route::resource('cursos', Cursocontroller::class)->parameters(['cursos' => 'curs
 Route::resource('horarios', Horariocontroller::class)->parameters(['horarios' => 'horario'])
     ->middlewareFor($accionesDeEscritura, SerializarCambiosCrud::class);
 Route::resource('alumnos', Alumnocontroller::class)->parameters(['alumnos' => 'alumno'])
+    ->middlewareFor($accionesDeEscritura, SerializarCambiosCrud::class);
+Route::resource('usuarios', Usuariocontroller::class)->parameters(['usuarios' => 'usuario'])
     ->middlewareFor($accionesDeEscritura, SerializarCambiosCrud::class);
 
 Route::resource('welcome', welcomeController::class);
